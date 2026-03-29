@@ -21,35 +21,32 @@ public class ThreadCheckArray implements Runnable
 	
 	void rec(int n, int b)
 	{
-		synchronized (sd) 
-		{
-			if (sd.getFlag())
-				return;
-		}	
-		if (n == 1)
-		{
-			if(b == 0 || b == array.getLast())
-			{
-				flag = true;
-				synchronized (sd) 
-				{
-					sd.setFlag(true);
-				}			
-			}
-			if (b == array.getLast())
-				winArray[n-1] = true;
-			return;
-		}
-		
-		rec(n-1, b - array.getLast());
-		if (flag)
-			winArray[n-1] = true;
-		synchronized (sd) 
-		{
-			if (sd.getFlag())
-				return;
-		}	
-		rec(n-1, b);
+	    synchronized (sd) 
+	    {
+	        if (sd.getFlag())
+	            return;
+	    }
+
+	    if (n < 0)
+	    {
+	        if (b == 0)
+	            flag = true;
+	        return;
+	    }
+
+	    int current = array.get(n);
+
+	    rec(n-1, b - current);
+	    if (flag)
+	        winArray[n] = true;
+
+	    synchronized (sd) 
+	    {
+	        if (sd.getFlag())
+	            return;
+	    }
+
+	    rec(n-1, b);
 	}
 
 	public void run() {
@@ -63,10 +60,6 @@ public class ThreadCheckArray implements Runnable
 			{
 				winArray[0] = true;
 				flag = true;
-				synchronized (sd) 
-				{
-					sd.setFlag(true);
-				}
 			}
 		if (flag)
 		{
@@ -74,8 +67,12 @@ public class ThreadCheckArray implements Runnable
 				winArray[array.size() - 1] = true;
 			synchronized (sd) 
 			{
-				sd.setWinArray(winArray);
-			}	
+			    if (!sd.getFlag())
+			    {
+			        sd.setWinArray(winArray);
+			        sd.setFlag(true);   // 👈 هذا اللي ناقص عندك
+			    }
+			}
 		}
 	}
 }

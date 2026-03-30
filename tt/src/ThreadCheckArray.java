@@ -68,6 +68,7 @@ public class ThreadCheckArray implements Runnable
 					sd.setFlag(true);
 				}
 			}
+		
 		if (flag)
 		{
 			if (Thread.currentThread().getName().equals("thread1"))

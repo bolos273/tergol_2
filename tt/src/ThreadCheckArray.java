@@ -69,6 +69,8 @@ public class ThreadCheckArray implements Runnable
 				}
 			}
 		
+		
+		
 		if (flag)
 		{
 			if (Thread.currentThread().getName().equals("thread1"))
